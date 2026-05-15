@@ -1,0 +1,33 @@
+`default_nettype none
+
+module blink(
+	 input logic	  MAX10_CLK1_50,
+    input wire      clk,
+    input wire      button0,
+	 input wire		  button1,
+    output wire     led0,
+    output wire     led1,
+    output wire     led2,
+	 output wire	  led3,
+	 output wire	  led4,
+	 output wire	  led5,
+	 output wire	  led6,
+	 output wire	  led7
+);
+
+    reg [25:0] cntr = 0;
+
+    always @(posedge clk) begin
+        cntr    <= cntr + (button0 ? 1 : 2) + (button1 ? 0 : 4);
+    end
+
+    assign led0     = cntr[25];
+    assign led1     = cntr[24];
+    assign led2     = cntr[23];
+	 assign led3	  = cntr[22];
+	 assign led4	  = cntr[21];
+	 assign led5	  = cntr[20];
+	 assign led6	  = cntr[19];
+	 assign led7	  = cntr[18];
+
+endmodule
