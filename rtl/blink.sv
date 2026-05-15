@@ -1,23 +1,19 @@
 `default_nettype none
 
 module blink(
-	 input logic	  MAX10_CLK1_50,
-	 input  logic [1:0] KEY,           // KEY[0] and KEY[1] buttons
-    output logic [7:0] LED            // 8 Blue User LEDs
+	 input  logic	  		MAX10_CLK1_50,
+	 input  logic [1:0] 	KEY,           // KEY[0] and KEY[1] buttons
+    output logic [7:0] 	LED            // 8 Blue User LEDs
 );
 
-    reg [25:0] cntr = 0;
-	 localparam SECONDS_TO_FADE_OVER	= 2;
-	 localparam STEP_TIMER_MAX 		= 97656 * SECONDS_TO_FADE_OVER;
+    reg [25:0] 	cntr 						= 0;
+	 localparam 	SECONDS_TO_FADE_OVER	= 2;
+	 localparam 	STEP_TIMER_MAX 		= 97656 * SECONDS_TO_FADE_OVER;
 
-	 logic [31:0] 	step_timer	= 0;
-	 logic [7:0] 	duty_cycle	= 0;
-	 logic [7:0] 	pwm_cnt		= 0;
-	 logic			fade_dir		= 0;
-
-//    always @(posedge MAX10_CLK1_50) begin
-//        cntr    <= cntr + (button0 ? 1 : 2) + (button1 ? 0 : 4);
-//    end
+	 logic [31:0] 	step_timer				= 0;
+	 logic [7:0] 	duty_cycle				= 0;
+	 logic [7:0] 	pwm_cnt					= 0;
+	 logic			fade_dir					= 0;
 	 
 	 always_ff @(posedge MAX10_CLK1_50) begin
 		pwm_cnt <= pwm_cnt + 1'b1;
